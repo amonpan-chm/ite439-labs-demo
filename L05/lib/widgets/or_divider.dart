@@ -1,0 +1,23 @@
+// L05 · widgets/or_divider.dart — แถบ "หรือ" (จาก L04 · ไม่ต้องแก้)
+import 'package:material_ui/material_ui.dart';
+
+import '../app_style.dart';
+
+class OrDivider extends StatelessWidget {
+  final String text; // ข้อความกลางแถบ
+  const OrDivider({super.key, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Expanded(child: Divider()),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Text(text, style: AppText.small),
+        ),
+        const Expanded(child: Divider()),
+      ],
+    );
+  }
+}

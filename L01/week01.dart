@@ -47,8 +47,8 @@ void main() {
 // ใบ้: ตัวเลขทศนิยมใช้ double, ตัดทศนิยมใช้ .toStringAsFixed(2)
 // ------------------------------------------------------------
 String bmi(double weight, double height) {
-  // TODO: เขียนโค้ดตรงนี้
-  return '';
+  final value = weight / (height * height);
+  return value.toStringAsFixed(2);
 }
 
 // ------------------------------------------------------------
