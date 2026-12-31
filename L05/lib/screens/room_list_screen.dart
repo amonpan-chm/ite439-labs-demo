@@ -27,7 +27,15 @@ class _RoomListScreenState extends State<RoomListScreen> {
 
   // ข้อ 4 เขียนเอง: เลือกเฉพาะห้องที่ตรงกับคำค้น
   List<Room> get _visibleRooms {
-    return _rooms;
+    final k = _keyword.trim().toLowerCase();
+    if (k.isEmpty) return _rooms;
+    return _rooms
+        .where(
+          (r) =>
+              r.name.toLowerCase().contains(k) ||
+              r.building.toLowerCase().contains(k),
+        )
+        .toList();
   }
 
   @override
@@ -57,7 +65,7 @@ class _RoomListScreenState extends State<RoomListScreen> {
             ),
           ),
           // TODO 3.1 แทนบรรทัดถัดไปด้วย Expanded(child: _list(rooms))
-          const Expanded(child: Center(child: Text('เริ่มทำข้อ 3'))),
+          Expanded(child: _list(rooms)),
         ],
       ),
     );
@@ -65,6 +73,21 @@ class _RoomListScreenState extends State<RoomListScreen> {
 
   // TODO 3.2 ListView.builder · 3.3 แตะการ์ด · ข้อ 4 ข้อความเมื่อค้นไม่พบ
   Widget _list(List<Room> rooms) {
-    return const SizedBox();
+    return ListView.builder(
+      itemCount: rooms.length,
+      itemBuilder: (context, index) {
+        final room = rooms[index];
+        return RoomCard(
+          room: room,
+          onTap: () {
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(
+                SnackBar(content: Text('แถวที่ $index ${room.name}')),
+              );
+          },
+        );
+      },
+    );
   }
 }

@@ -17,7 +17,7 @@ import 'theme/app_theme.dart';
 //   3 = หน้ารายการห้อง (ข้อ 3 · 4)       6 = แบบฝึกเสริม H2 หาบั๊ก
 //   R ตัวใหญ่ = hot restart (เริ่มแอปใหม่) · r ตัวเล็กใช้ไม่ได้กับ kScreen
 // ------------------------------------------------------------
-const int kScreen = 2;
+const int kScreen = 3;
 
 void main() {
   runApp(const MyApp());
